@@ -17,12 +17,11 @@ public class Interface {
     public void runUi() {
         System.out.println("TaskManagerTUI");
         while (isRunning) {
-            List<Task> tasksList = new ArrayList<>(taskService.getTasksList());
             System.out.println("Введите действие (? - справка)");
             String choice = scanner.nextLine().trim().toLowerCase();
             switch (choice) {
                 case "1" -> enterTaskInfo();
-                case "2" -> printAllTasks(tasksList);
+                case "2" -> printAllTasks();
                 case "5" -> removeTask();
                 case "0" -> exitUi();
                 case "?" -> getInfo();
@@ -45,21 +44,29 @@ public class Interface {
     }
 
     private void createNewTask(String taskName, String taskDescription) {
-        taskService.addNewTask(taskName, taskDescription);
+        Task task = new Task(taskName, taskDescription);
+        taskService.addNewTask(task);
     }
 
     private void removeTask() {
         System.out.println("---Удаление задачи---");
         System.out.print("Введите ID задачи которую хотите удалить: ");
-        Long idToDelete = Long.parseLong(scanner.nextLine().trim());
-        taskService.deleteTask(idToDelete);
-        System.out.println("Задача удалена");
+        Long id = Long.parseLong(scanner.nextLine().trim());
+        for (Task task : taskService.getTasksList()) {
+            if (task.getTaskId() == id) {
+                taskService.deleteTask(id);
+                System.out.println("Задача удалена");
+                break;
+            } else {
+                System.out.println("Неверный ID");
+                continue;
+            }
+        }
 
     }
 
-    private void printAllTasks(List<Task> tasksList) {
-        tasksListIsEmpty(tasksList);
-        for (Task task : tasksList) {
+    private void printAllTasks() {
+        for (Task task : taskService.getTasksList()) {
             System.out.println("---Просмотр задачи---");
             System.out.println("Название: " + task.getTaskName());
             System.out.println("Описание: " + task.getTaskDescription());

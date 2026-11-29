@@ -1,26 +1,28 @@
 package service;
 
 import entity.Task;
+import repository.TaskRepository;
 
 import javax.lang.model.type.NullType;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.TreeMap;
 
 import java.util.Random;
 
 public class TaskService {
-    private List<Task> taskList = new ArrayList<>();
+    private TaskRepository taskRepository = new TaskRepository();
 
-    public void addNewTask(String taskName, String taskDescription) {
-        taskList.add(taskName, taskDescription);
+    public void addNewTask(Task task) {
+        taskRepository.save(task);
     }
 
-    public boolean deleteTask(Long idToDelete) {
-        return getTasksList().removeIf(task -> task.getTaskId() == idToDelete);
+    public void deleteTask(Long id) {
+        taskRepository.deleteById(id);
     }
 
     public List<Task> getTasksList() {
-        return taskList;
+        return taskRepository.getAll();
     }
 }
 
