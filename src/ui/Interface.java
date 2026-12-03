@@ -52,15 +52,16 @@ public class Interface {
         System.out.println("---Удаление задачи---");
         System.out.print("Введите ID задачи которую хотите удалить: ");
         Long id = Long.parseLong(scanner.nextLine().trim());
+        boolean taskNotFound = true;
         for (Task task : taskService.getTasksList()) {
             if (task.getTaskId() == id) {
                 taskService.deleteTask(id);
                 System.out.println("Задача удалена");
-                break;
-            } else {
-                System.out.println("Неверный ID");
-                continue;
+                taskNotFound = false;
             }
+        }
+        if (taskNotFound) {
+            System.out.println("Задача не найдена:(");
         }
 
     }
