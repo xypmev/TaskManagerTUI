@@ -17,6 +17,10 @@ public class TaskService {
         taskRepository.save(task);
     }
 
+    public void changeTask(Long id, Task task) {
+        taskRepository.changeById(task.getTaskId(), task);
+    }
+
     public void deleteTask(Long id) {
         taskRepository.deleteById(id);
     }

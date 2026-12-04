@@ -22,6 +22,7 @@ public class Interface {
             switch (choice) {
                 case "1" -> enterTaskInfo();
                 case "2" -> printAllTasks();
+                case "3" -> changeTaskInfo();
                 case "5" -> removeTask();
                 case "0" -> exitUi();
                 case "?" -> getInfo();
@@ -46,6 +47,19 @@ public class Interface {
     private void createNewTask(String taskName, String taskDescription) {
         Task task = new Task(taskName, taskDescription);
         taskService.addNewTask(task);
+    }
+
+    private void changeTaskInfo() {
+        System.out.println("---Изменение задачи---");
+        System.out.print("Введите ID задачи которую хотите изменить: ");
+        Long id = Long.parseLong(scanner.nextLine().trim());
+        //поиск айди, если нет - ошибка
+        System.out.println("Введите новое название задачи: ");
+        String taskName = scanner.nextLine().trim();
+        System.out.println("Введите новое описание задачи: ");
+        String taskDescription = scanner.nextLine().trim();
+        Task task = new Task(taskName, taskDescription);
+        taskService.changeTask(id, task);
     }
 
     private void removeTask() {
