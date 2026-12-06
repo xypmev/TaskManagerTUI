@@ -29,5 +29,14 @@ public class TaskService {
     public List<Task> getTasksList() {
         return taskRepository.getAll();
     }
+
+    public Task findTaskById(Long id) {
+        for (Task task : getTasksList()) {
+            if (task.getTaskId() == id) {
+                return task;
+            }
+        }
+        return null;
+    }
 }
 
