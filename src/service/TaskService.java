@@ -18,6 +18,7 @@ public class TaskService {
     }
 
     public void changeTask(Long id, Task task) {
+        task.setTaskId(id);
         taskRepository.changeById(task.getTaskId(), task);
     }
 

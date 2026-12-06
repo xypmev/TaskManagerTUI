@@ -38,9 +38,6 @@ public class Interface {
         System.out.print("Введите описание задачи: ");
         String taskDescription = scanner.nextLine();
         createNewTask(taskName, taskDescription);
-//        for (Task task : taskManager.getTasksList()) {
-//            System.out.println("Присвоен ID: " + task.getTaskId());
-//        }
         System.out.println("Задача успешно создана!");
     }
 
@@ -50,16 +47,18 @@ public class Interface {
     }
 
     private void changeTaskInfo() {
+        boolean idIsTrue = false;
         System.out.println("---Изменение задачи---");
         System.out.print("Введите ID задачи которую хотите изменить: ");
         Long id = Long.parseLong(scanner.nextLine().trim());
         //поиск айди, если нет - ошибка
-        System.out.println("Введите новое название задачи: ");
+        System.out.print("Введите новое название задачи: ");
         String taskName = scanner.nextLine().trim();
-        System.out.println("Введите новое описание задачи: ");
+        System.out.print("Введите новое описание задачи: ");
         String taskDescription = scanner.nextLine().trim();
         Task task = new Task(taskName, taskDescription);
         taskService.changeTask(id, task);
+        System.out.println("Задача успешно изменена!");
     }
 
     private void removeTask() {

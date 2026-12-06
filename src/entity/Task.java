@@ -15,6 +15,7 @@ public class Task {
         return this.taskName;
     }
 
+
     public String getTaskDescription() {
         return this.taskDescription;
     }
@@ -22,6 +23,15 @@ public class Task {
     public Long getTaskId() {
         return taskId;
     }
+
+//    public void setTaskName(String taskName) {
+//        this.taskName = taskName;
+//    }
+//
+//    public void setTaskDescription(String taskDescription) {
+//        this.taskDescription = taskDescription;
+//    }
+
     public void setTaskId(Long id) {
         this.taskId = id;
     }
