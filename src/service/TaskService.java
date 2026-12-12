@@ -8,10 +8,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.TreeMap;
 
-import java.util.Random;
+import java.util.Scanner;
 
 public class TaskService {
     private TaskRepository taskRepository = new TaskRepository();
+    private Scanner scanner = new Scanner(System.in);
 
     public void addNewTask(Task task) {
         taskRepository.save(task);
@@ -28,6 +29,19 @@ public class TaskService {
 
     public List<Task> getTasksList() {
         return taskRepository.getAll();
+    }
+
+    public Long inputTaskId() {
+        while (true) {
+            if (scanner.hasNextLong()) {
+                Long id = scanner.nextLong();
+                scanner.nextLine();
+                return id;
+            } else {
+                scanner.nextLine();
+                return 0L;
+            }
+        }
     }
 
     public Task findTaskById(Long id) {
