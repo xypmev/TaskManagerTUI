@@ -23,6 +23,11 @@ public class TaskService {
         taskRepository.changeById(task.getTaskId(), task);
     }
 
+    public void setTaskComplete(Long id, boolean taskIsComplete) {
+        Task task = findTaskById(id);
+        task.setTaskIsComplete(taskIsComplete);
+    }
+
     public void deleteTask(Long id) {
         taskRepository.deleteById(id);
     }

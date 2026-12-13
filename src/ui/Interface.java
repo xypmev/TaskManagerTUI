@@ -1,5 +1,6 @@
 package ui;
 
+import java.sql.SQLOutput;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -23,6 +24,7 @@ public class Interface {
                 case "1" -> enterTaskInfo();
                 case "2" -> printAllTasks();
                 case "3" -> changeTaskInfo();
+                case "4" -> setTaskComplete();
                 case "5" -> removeTask();
                 case "0" -> exitUi();
                 case "?" -> getInfo();
@@ -99,12 +101,48 @@ public class Interface {
             System.out.println("Список задач пуст");
         }
     }
+
+    private void setTaskComplete() {
+        System.out.println("---Изменение статуса задачи---");
+        if (!tasksListIsEmpty()) {
+            Task foundTask = null;
+            System.out.print("Введите ID задачи, статус которой хотите изменить: ");
+            Long id = taskService.inputTaskId();
+            foundTask = taskService.findTaskById(id);
+            if (foundTask != null) {
+                System.out.print("Введите статус задачи (Да - выполнено | Нет - невыполнено): ");
+                String taskIsComplete = scanner.nextLine().trim();
+                if ("Да".equals(taskIsComplete) || "да".equals(taskIsComplete)) {
+                    taskService.setTaskComplete(id, true);
+                    System.out.println("Статус задачи успешно изменен!");
+                } else if ("Нет".equals(taskIsComplete) || "нет".equals(taskIsComplete)) {
+                    taskService.setTaskComplete(id, false);
+                    System.out.println("Статус задачи успешно изменен!");
+                } else {
+                    System.out.println("Введены неверные параметры, попробуйте снова");
+                }
+            } else {
+                System.out.println("Задача не найдена");
+            }
+        } else {
+            System.out.println("Список задач пуст:(");
+        }
+    }
+
     private void printAllTasks() {
         if (!tasksListIsEmpty()) {
+            String taskIsComplete = null;
             for (Task task : taskService.getTasksList()) {
                 System.out.println("---Просмотр задачи---");
                 System.out.println("Название: " + task.getTaskName());
                 System.out.println("Описание: " + task.getTaskDescription());
+                if (task.getTaskIsComplete() == true) {
+                    taskIsComplete = "Выполнено";
+                }
+                if (task.getTaskIsComplete() == false) {
+                    taskIsComplete = "Невыполнено";
+                }
+                System.out.println("Статус задачи: " + taskIsComplete);
                 System.out.println("ID: " + task.getTaskId());
             }
         } else {
@@ -118,6 +156,7 @@ public class Interface {
                 1 - Создать задачу
                 2 - Просмотр всех задач
                 3 - Изменить задачу
+                4 - Пометить выполнение задачи (да/нет)
                 5 - Удалить задачу
                 0 - Выход
                 ? - Информация (Вы уже здесь)

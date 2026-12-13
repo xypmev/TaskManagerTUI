@@ -20,17 +20,17 @@ public class Task {
         return this.taskDescription;
     }
 
+    public boolean getTaskIsComplete() {
+        return taskIsComplete;
+    }
+
     public Long getTaskId() {
         return taskId;
     }
 
-//    public void setTaskName(String taskName) {
-//        this.taskName = taskName;
-//    }
-//
-//    public void setTaskDescription(String taskDescription) {
-//        this.taskDescription = taskDescription;
-//    }
+    public void setTaskIsComplete(boolean taskIsComplete) {
+        this.taskIsComplete = taskIsComplete;
+    }
 
     public void setTaskId(Long id) {
         this.taskId = id;
