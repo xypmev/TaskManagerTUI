@@ -62,7 +62,7 @@ public class Interface {
         Task foundTask = null;
         Long id = taskService.inputTaskId();
         if (id == 0) {
-            System.out.println("ID должен быть цифрой или числом");
+            System.out.println("ID должен быть цифрой или числом"); // заменить т.к повторяется (вынести в функцию)
             return;
         }
         if (id > 0) {
@@ -76,6 +76,10 @@ public class Interface {
         String taskName = scanner.nextLine().trim();
         System.out.print("Введите новое описание задачи: ");
         String taskDescription = scanner.nextLine().trim();
+        if (taskName.isEmpty() || taskDescription.isEmpty()) {
+            System.out.println("Название или описание задачи пустое. Попробуйте снова");
+            return;
+        }
         Task task = new Task(taskName, taskDescription);
         taskService.changeTask(id, task);
         System.out.println("Задача успешно изменена!");
@@ -114,7 +118,13 @@ public class Interface {
         Task foundTask = null;
         System.out.print("Введите ID задачи, статус которой хотите изменить: ");
         Long id = taskService.inputTaskId();
-        foundTask = taskService.findTaskById(id);
+        if (id == 0) {
+            System.out.println("ID должен быть цифрой или числом");
+            return;
+        }
+        if (id > 0) {
+            foundTask = taskService.findTaskById(id);
+        }
         if (foundTask == null) {
             System.out.println("Задача не найдена");
             return;
@@ -137,7 +147,6 @@ public class Interface {
             System.out.println("Список задач пуст:(");
             return;
         }
-        String taskIsComplete = null;
         for (Task task : taskService.getTasksList()) {
             System.out.println("---Просмотр задачи---");
             System.out.println("Название: " + task.getTaskName());
