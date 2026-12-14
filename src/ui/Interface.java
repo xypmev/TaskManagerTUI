@@ -16,9 +16,9 @@ public class Interface {
     private boolean isRunning = true;
 
     public void runUi() {
-        System.out.println("TaskManagerTUI");
+        System.out.println("TaskManager");
         while (isRunning) {
-            System.out.println("Введите действие (? - справка)");
+            System.out.print("Введите действие (? - справка): ");
             String choice = scanner.nextLine().trim().toLowerCase();
             switch (choice) {
                 case "1" -> enterTaskInfo();
@@ -39,12 +39,12 @@ public class Interface {
         String taskName = scanner.nextLine();
         System.out.print("Введите описание задачи: ");
         String taskDescription = scanner.nextLine();
-        if (!taskName.isEmpty() && !taskDescription.isEmpty()) {
-            createNewTask(taskName, taskDescription);
-            System.out.println("Задача успешно создана!");
-        } else {
+        if (taskName.isEmpty() || taskDescription.isEmpty()) {
             System.out.println("Название или описание задачи пустое. Попробуйте снова");
+            return;
         }
+        createNewTask(taskName, taskDescription);
+        System.out.println("Задача успешно создана!");
     }
 
     private void createNewTask(String taskName, String taskDescription) {
@@ -54,99 +54,96 @@ public class Interface {
 
     private void changeTaskInfo() {
         System.out.println("---Изменение задачи---");
-        if (!tasksListIsEmpty()) {
-            System.out.print("Введите ID задачи которую хотите изменить: ");
-            Task foundTask = null;
-            Long id = taskService.inputTaskId();
-            if (id > 0) {
-                foundTask = taskService.findTaskById(id);
-            }
-            if (foundTask != null) {
-                System.out.print("Введите новое название задачи: ");
-                String taskName = scanner.nextLine().trim();
-                System.out.print("Введите новое описание задачи: ");
-                String taskDescription = scanner.nextLine().trim();
-                Task task = new Task(taskName, taskDescription);
-                taskService.changeTask(id, task);
-                System.out.println("Задача успешно изменена!");
-            } else if (id == 0) {
-                System.out.println("ID должен быть цифрой или числом");
-            } else {
-                System.out.println("Задача не найдена:(");
-            }
-
-        } else {
-            System.out.println("Список задач пуст");
+        if (tasksListIsEmpty()) {
+            System.out.println("Список задач пуст:(");
+            return;
         }
+        System.out.print("Введите ID задачи которую хотите изменить: ");
+        Task foundTask = null;
+        Long id = taskService.inputTaskId();
+        if (id == 0) {
+            System.out.println("ID должен быть цифрой или числом");
+            return;
+        }
+        if (id > 0) {
+            foundTask = taskService.findTaskById(id);
+        }
+        if (foundTask == null) {
+            System.out.println("Задача не найдена");
+            return;
+        }
+        System.out.print("Введите новое название задачи: ");
+        String taskName = scanner.nextLine().trim();
+        System.out.print("Введите новое описание задачи: ");
+        String taskDescription = scanner.nextLine().trim();
+        Task task = new Task(taskName, taskDescription);
+        taskService.changeTask(id, task);
+        System.out.println("Задача успешно изменена!");
     }
 
     private void removeTask() {
         System.out.println("---Удаление задачи---");
-        if (!tasksListIsEmpty()) {
-            System.out.print("Введите ID задачи которую хотите удалить: ");
-            Task foundTask = null;
-            Long id = taskService.inputTaskId();
-            if (id > 0) {
-                foundTask = taskService.findTaskById(id);
-            }
-            if (foundTask != null) {
-                taskService.deleteTask(id);
-                System.out.println("Задача успешно удалена!");
-            } else if (id == 0) {
-                System.out.println("ID должен быть цифрой или числом");
-            } else {
-                System.out.println("Задача не найдена:(");
-            }
-        } else {
-            System.out.println("Список задач пуст");
+        if (tasksListIsEmpty()) {
+            System.out.println("Список задач пуст:(");
+            return;
         }
+        System.out.print("Введите ID задачи которую хотите удалить: ");
+        Task foundTask = null;
+        Long id = taskService.inputTaskId();
+        if (id == 0) {
+            System.out.println("ID должен быть цифрой или числом");
+            return;
+        }
+        if (id > 0) {
+            foundTask = taskService.findTaskById(id);
+        }
+        if (foundTask == null) {
+            System.out.println("Задача не найдена");
+            return;
+        }
+        taskService.deleteTask(id);
+        System.out.println("Задача успешно удалена!");
     }
 
     private void setTaskComplete() {
         System.out.println("---Изменение статуса задачи---");
-        if (!tasksListIsEmpty()) {
-            Task foundTask = null;
-            System.out.print("Введите ID задачи, статус которой хотите изменить: ");
-            Long id = taskService.inputTaskId();
-            foundTask = taskService.findTaskById(id);
-            if (foundTask != null) {
-                System.out.print("Введите статус задачи (Да - выполнено | Нет - невыполнено): ");
-                String taskIsComplete = scanner.nextLine().trim();
-                if ("Да".equals(taskIsComplete) || "да".equals(taskIsComplete)) {
-                    taskService.setTaskComplete(id, true);
-                    System.out.println("Статус задачи успешно изменен!");
-                } else if ("Нет".equals(taskIsComplete) || "нет".equals(taskIsComplete)) {
-                    taskService.setTaskComplete(id, false);
-                    System.out.println("Статус задачи успешно изменен!");
-                } else {
-                    System.out.println("Введены неверные параметры, попробуйте снова");
-                }
-            } else {
-                System.out.println("Задача не найдена");
-            }
-        } else {
+        if (tasksListIsEmpty()) {
             System.out.println("Список задач пуст:(");
+            return;
+        }
+        Task foundTask = null;
+        System.out.print("Введите ID задачи, статус которой хотите изменить: ");
+        Long id = taskService.inputTaskId();
+        foundTask = taskService.findTaskById(id);
+        if (foundTask == null) {
+            System.out.println("Задача не найдена");
+            return;
+        }
+        System.out.print("Введите статус задачи (Да - выполнено | Нет - невыполнено): ");
+        String taskIsComplete = scanner.nextLine().trim();
+        if ("Да".equals(taskIsComplete) || "да".equals(taskIsComplete)) {
+            taskService.setTaskComplete(id, true);
+            System.out.println("Статус задачи успешно изменен!");
+        } else if ("Нет".equals(taskIsComplete) || "нет".equals(taskIsComplete)) {
+            taskService.setTaskComplete(id, false);
+            System.out.println("Статус задачи успешно изменен!");
+        } else {
+            System.out.println("Введены неверные параметры, попробуйте снова");
         }
     }
 
     private void printAllTasks() {
-        if (!tasksListIsEmpty()) {
-            String taskIsComplete = null;
-            for (Task task : taskService.getTasksList()) {
-                System.out.println("---Просмотр задачи---");
-                System.out.println("Название: " + task.getTaskName());
-                System.out.println("Описание: " + task.getTaskDescription());
-                if (task.getTaskIsComplete() == true) {
-                    taskIsComplete = "Выполнено";
-                }
-                if (task.getTaskIsComplete() == false) {
-                    taskIsComplete = "Невыполнено";
-                }
-                System.out.println("Статус задачи: " + taskIsComplete);
-                System.out.println("ID: " + task.getTaskId());
-            }
-        } else {
+        if (tasksListIsEmpty()) {
             System.out.println("Список задач пуст:(");
+            return;
+        }
+        String taskIsComplete = null;
+        for (Task task : taskService.getTasksList()) {
+            System.out.println("---Просмотр задачи---");
+            System.out.println("Название: " + task.getTaskName());
+            System.out.println("Описание: " + task.getTaskDescription());
+            System.out.println("Статус задачи: " + (task.getTaskIsComplete() ? "Выполнено" : "Невыполнено")); // тернарный оператор
+            System.out.println("ID: " + task.getTaskId());
         }
     }
 
@@ -156,7 +153,7 @@ public class Interface {
                 1 - Создать задачу
                 2 - Просмотр всех задач
                 3 - Изменить задачу
-                4 - Пометить выполнение задачи (да/нет)
+                4 - Изменить статус задачи
                 5 - Удалить задачу
                 0 - Выход
                 ? - Информация (Вы уже здесь)
@@ -168,7 +165,7 @@ public class Interface {
     }
 
     private void invalidCommand() {
-        System.out.println("Неверная команда");
+        System.out.println("Неверная команда, попробуйте снова");
     }
 
     private void exitUi() {
