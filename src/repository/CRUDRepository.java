@@ -9,4 +9,5 @@ public interface CRUDRepository<Entity> {
     void deleteById(Long id);
     List<Entity> getAll();
     boolean exitById(Long id);
+    String getFullName();
 }
