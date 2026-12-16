@@ -49,9 +49,4 @@ public class TaskRepository implements CRUDRepository<Task> {
     public boolean exitById(Long id) {
         return false;
     }
-
-    @Override
-    public String getFullName() {
-        return "xypm";
-    }
 }
