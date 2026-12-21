@@ -52,7 +52,10 @@ public class Interface {
 
     private void changeTaskInfo() {
         System.out.println("---Изменение задачи---");
-        ifTasksListEmptyMessage();
+        if (tasksListIsEmpty()) {
+            System.out.println("Список задач пуст:(");
+            return;
+        }
         System.out.print("Введите ID задачи которую хотите изменить: ");
         Long id = taskService.inputTaskId(scanner);
         taskOperation(id, this::changeTaskInfoFromList, id);
@@ -71,7 +74,10 @@ public class Interface {
 
     private void setTaskComplete() {
         System.out.println("---Изменение статуса задачи---");
-        ifTasksListEmptyMessage();
+        if (tasksListIsEmpty()) {
+            System.out.println("Список задач пуст:(");
+            return;
+        }
         System.out.print("Введите ID задачи, статус которой хотите изменить: ");
         Long id = taskService.inputTaskId(scanner);
         taskOperation(id, this::changeTaskStatusFromList, id);
@@ -110,7 +116,7 @@ public class Interface {
     }
 
     private void changeTaskStatusFromList(Long id) {
-        System.out.print("Введите статус задачи (Да - выполнено | Нет - невыполнено): ");
+        System.out.print("Введите статус задачи (1 выполнено | 0 невыполнено): ");
         String taskIsComplete = scanner.nextLine().trim();
         if ("1".equals(taskIsComplete)) {
             taskService.setTaskComplete(id, true);
@@ -129,7 +135,10 @@ public class Interface {
     }
 
     private void printAllTasks() {
-        ifTasksListEmptyMessage();
+        if (tasksListIsEmpty()) {
+            System.out.println("Список задач пуст:(");
+            return;
+        }
         for (Task task : taskService.getTasksList()) {
             System.out.println("---Просмотр задачи---");
             System.out.println("Название: " + task.getTaskName());
@@ -154,14 +163,6 @@ public class Interface {
 
     private boolean tasksListIsEmpty() {
         return taskService.getTasksList().isEmpty();
-    }
-
-    private void ifTasksListEmptyMessage() {
-        if (tasksListIsEmpty()) {
-            System.out.println("Список задач пуст:(");
-            //System.out.println(tasksListIsEmpty());
-            return;
-        }
     }
 
     private void invalidCommand() {

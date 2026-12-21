@@ -3,6 +3,8 @@ package service;
 import entity.Task;
 import repository.TaskRepository;
 
+import java.util.Objects;
+
 import java.util.List;
 
 import java.util.Scanner;
@@ -50,7 +52,7 @@ public class TaskService {
 
     public boolean taskIsFounded(Long id) {
         for (Task task : getTasksList()) {
-            if (task.getTaskId() == id) {
+            if (Objects.equals(task.getTaskId(), id)) {
                 return true;
             }
         }
