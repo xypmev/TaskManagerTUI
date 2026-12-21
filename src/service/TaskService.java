@@ -3,16 +3,12 @@ package service;
 import entity.Task;
 import repository.TaskRepository;
 
-import javax.lang.model.type.NullType;
-import java.util.ArrayList;
 import java.util.List;
-import java.util.TreeMap;
 
 import java.util.Scanner;
 
 public class TaskService {
     private TaskRepository taskRepository = new TaskRepository();
-    private Scanner scanner = new Scanner(System.in);
 
     public void addNewTask(Task task) {
         taskRepository.save(task);
@@ -24,8 +20,11 @@ public class TaskService {
     }
 
     public void setTaskComplete(Long id, boolean taskIsComplete) {
-        Task task = findTaskById(id);
-        task.setTaskIsComplete(taskIsComplete);
+        for (Task task : getTasksList()) {
+            if (task.getTaskId() == id) {
+                task.setTaskIsComplete(taskIsComplete);
+            }
+        }
     }
 
     public void deleteTask(Long id) {
@@ -36,26 +35,26 @@ public class TaskService {
         return taskRepository.getAll();
     }
 
-    public Long inputTaskId() {
+    public Long inputTaskId(Scanner scanner) {
         while (true) {
             if (scanner.hasNextLong()) {
                 Long id = scanner.nextLong();
                 scanner.nextLine();
                 return id;
             } else {
-                scanner.nextLine();
+                scanner.nextLine(); // 0 - Task not found
                 return 0L;
             }
         }
     }
 
-    public Task findTaskById(Long id) {
+    public boolean taskIsFounded(Long id) {
         for (Task task : getTasksList()) {
             if (task.getTaskId() == id) {
-                return task;
+                return true;
             }
         }
-        return null;
+        return false;
     }
 }
 

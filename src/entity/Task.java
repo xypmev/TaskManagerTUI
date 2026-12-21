@@ -14,8 +14,7 @@ public class Task {
     public String getTaskName() {
         return this.taskName;
     }
-
-
+    
     public String getTaskDescription() {
         return this.taskDescription;
     }

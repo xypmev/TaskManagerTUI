@@ -1,5 +1,3 @@
-//import entity.Task;
-
 import ui.Interface;
 
 public class Main {
