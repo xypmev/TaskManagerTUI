@@ -23,7 +23,7 @@ public class TaskService {
 
     public void setTaskComplete(Long id, boolean taskIsComplete) {
         for (Task task : getTasksList()) {
-            if (task.getTaskId() == id) {
+            if (Objects.equals(task.getTaskId(), id)) {
                 task.setTaskIsComplete(taskIsComplete);
             }
         }

@@ -96,8 +96,10 @@ public class Interface {
                 break;
             case ERROR:
                 System.out.println("Ошибка");
+                break;
             default:
                 System.out.println("Неизвестная ошибка O_o");
+                break;
         }
     }
 
