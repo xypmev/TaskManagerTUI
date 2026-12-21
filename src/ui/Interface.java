@@ -12,8 +12,8 @@ import entity.Task;
 import service.TaskService;
 
 public class Interface {
-    private final TaskController taskController = new TaskController();
     private final TaskService taskService = new TaskService();
+    private final TaskController taskController = new TaskController(taskService);
     private final Scanner scanner = new Scanner(System.in);
 
     private boolean isRunning = true;

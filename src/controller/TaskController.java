@@ -4,7 +4,8 @@ import entity.Task;
 import service.TaskService;
 
 public class TaskController {
-    private final TaskService taskService = new TaskService();
+
+    private final TaskService taskService;
 
     public enum taskValidationStatus {
         OK,
@@ -13,8 +14,8 @@ public class TaskController {
         ERROR;
     }
 
-    public TaskController () {
-
+    public TaskController (TaskService taskService) {
+        this.taskService = taskService;
     }
 
     public void createNewTask(String taskName, String taskDescription) {
